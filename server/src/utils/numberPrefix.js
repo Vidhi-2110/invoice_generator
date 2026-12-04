@@ -1,4 +1,5 @@
-const { ObjectId } = require('mongodb');
+// const { ObjectId } = require('mongodb'); // MongoDB disabled
+const { ObjectId } = require('../config/fileDb');
 const { getCollection } = require('../models/User');
 
 const DEFAULT_PREFIXES = {

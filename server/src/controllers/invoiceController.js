@@ -1,4 +1,5 @@
-const { ObjectId } = require('mongodb');
+// const { ObjectId } = require('mongodb'); // MongoDB disabled
+const { ObjectId } = require('../config/fileDb');
 const { getCollection, buildDocument, normalizeDoc } = require('../models/Invoice');
 const { getNumberPrefix } = require('../utils/numberPrefix');
 const { sendInvoiceEmail } = require('../services/emailService');

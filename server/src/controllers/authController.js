@@ -84,7 +84,8 @@ const login = async (req, res) => {
 const getMe = async (req, res) => {
   try {
     const col = getCollection(req.app.locals.dbClient);
-    const { ObjectId } = require('mongodb');
+    // const { ObjectId } = require('mongodb'); // MongoDB disabled
+    const { ObjectId } = require('../config/fileDb');
     const userDoc = await col.findOne({ _id: new ObjectId(req.user.id) });
 
     if (!userDoc) {
@@ -105,7 +106,8 @@ const updateProfile = async (req, res) => {
 
   try {
     const col = getCollection(req.app.locals.dbClient);
-    const { ObjectId } = require('mongodb');
+    // const { ObjectId } = require('mongodb'); // MongoDB disabled
+    const { ObjectId } = require('../config/fileDb');
     const userDoc = await col.findOne({ _id: new ObjectId(req.user.id) });
 
     if (!userDoc) {
@@ -209,7 +211,8 @@ const updateCompanyAssets = async (req, res) => {
 
   try {
     const col = getCollection(req.app.locals.dbClient);
-    const { ObjectId } = require('mongodb');
+    // const { ObjectId } = require('mongodb'); // MongoDB disabled
+    const { ObjectId } = require('../config/fileDb');
     const result = await col.updateOne({ _id: new ObjectId(req.user.id) }, { $set: updates });
 
     if (result.matchedCount === 0) {

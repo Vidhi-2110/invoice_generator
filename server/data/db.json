@@ -1,0 +1,80 @@
+{
+  "Invoice": {
+    "sac_codes": [
+      {
+        "code": "998314",
+        "_id": "cd5542456c03f47ffdcf0b39",
+        "description": "IT Design and Development Services",
+        "applicableWork": "Software, website, mobile app, CRM, ERP, AI/ML development",
+        "sortOrder": 1,
+        "createdAt": "2026-12-04T12:17:46.926Z"
+      },
+      {
+        "code": "998313",
+        "_id": "0eda5121814e12c440c00844",
+        "description": "IT Consulting and Support Services",
+        "applicableWork": "IT consulting, technical consultancy, system analysis",
+        "sortOrder": 2,
+        "createdAt": "2026-12-04T12:17:46.926Z"
+      },
+      {
+        "code": "998315",
+        "_id": "bd16a192cccf5cb2f90e9684",
+        "description": "Hosting and IT Infrastructure Provisioning Services",
+        "applicableWork": "Cloud hosting, server provisioning",
+        "sortOrder": 3,
+        "createdAt": "2026-12-04T12:17:46.926Z"
+      },
+      {
+        "code": "998316",
+        "_id": "9da2da5614242cb3cc2614aa",
+        "description": "IT Infrastructure and Network Management Services",
+        "applicableWork": "DevOps, infrastructure and cloud management",
+        "sortOrder": 4,
+        "createdAt": "2026-12-04T12:17:46.926Z"
+      },
+      {
+        "code": "998319",
+        "_id": "c44c2717dc5aff3efb88441f",
+        "description": "Other Information Technology Services",
+        "applicableWork": "Other IT services not classified above",
+        "sortOrder": 5,
+        "createdAt": "2026-12-04T12:17:46.926Z"
+      },
+      {
+        "code": "997331",
+        "_id": "f1b03fac3022c68d67a1d022",
+        "description": "Licensing Services for Computer Software and Databases",
+        "applicableWork": "Software licensing and SaaS licensing",
+        "sortOrder": 6,
+        "createdAt": "2026-12-04T12:17:46.926Z"
+      },
+      {
+        "code": "998391",
+        "_id": "3e5c00e8f8a083b472d91cde",
+        "description": "Specialty Design Services",
+        "applicableWork": "Graphic design, UI/UX, brochure, logo and branding design",
+        "sortOrder": 7,
+        "createdAt": "2026-12-04T12:17:46.926Z"
+      },
+      {
+        "code": "998513",
+        "_id": "4c00b7e9899f768ee4c57022",
+        "description": "Contract Staffing Services",
+        "applicableWork": "Supplying developers on a contractual staffing basis",
+        "sortOrder": 8,
+        "createdAt": "2026-12-04T12:17:46.926Z"
+      }
+    ],
+    "users": [
+      {
+        "name": "Admin",
+        "email": "admin@futentia.com",
+        "passwordHash": "$2b$12$W2DTEp1gxBrgwPoe0gpdtuqX2aGBtGw6c3G./EOQerndc/glxqAue",
+        "company": "Futentia Solutions",
+        "createdAt": "2026-12-04T12:17:55.855Z",
+        "_id": "078f62bbafe931674fe05832"
+      }
+    ]
+  }
+}

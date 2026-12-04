@@ -3,16 +3,22 @@ const http = require('http');
 const app = require('./app');
 const { connectDB } = require('./config/db');
 const { seedSacCodes } = require('./models/SacCode');
+const { seedDefaultUser } = require('./models/seedUser');
 
 const PORT = process.env.PORT || 5001;
 
-// ─── Start server only after DB is ready ─────────────────────────────────────
+// ─── Start server only after the database (local JSON file) is ready ─────────────────────────────────────
 (async () => {
   try {
     const dbClient = await connectDB();
     app.locals.dbClient = dbClient;
 
     if (dbClient) {
+      try {
+        await seedDefaultUser(dbClient);
+      } catch (err) {
+        console.error('⚠️  Default user seeding failed:', err.message);
+      }
       try {
         await seedSacCodes(dbClient);
       } catch (err) {
@@ -31,7 +37,7 @@ const PORT = process.env.PORT || 5001;
       server.close(async () => {
         if (dbClient) {
           await dbClient.close();
-          console.log('✅ MongoDB connection closed.');
+          console.log('✅ Database closed.');
         }
         process.exit(0);
       });

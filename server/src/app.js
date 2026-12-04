@@ -15,8 +15,16 @@ const app = express();
 app.use(helmet());
 
 // ─── CORS ────────────────────────────────────────────────────────────────────
+// FRONTEND_URL is always allowed. In development, any localhost port is allowed too, because
+// Vite moves to 5174, 5175… when 5173 is already taken by another app.
+const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:5173';
+const isLocalDevOrigin = (origin) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    const ok = !origin || origin === allowedOrigin ||
+      (process.env.NODE_ENV !== 'production' && isLocalDevOrigin(origin));
+    callback(null, ok ? origin || true : false);
+  },
   credentials: true,
 }));
 
@@ -53,7 +61,7 @@ app.get('/api/health', async (req, res) => {
     }
   }
 
-  res.json({ status: 'Server is running', mongodb: dbStatus });
+  res.json({ status: 'Server is running', database: client?.isFileDb ? `local file (${dbStatus})` : dbStatus });
 });
 
 // ─── Global Error Handler ────────────────────────────────────────────────────
