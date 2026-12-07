@@ -74,6 +74,14 @@
         "company": "Futentia Solutions",
         "createdAt": "2026-12-04T12:17:55.855Z",
         "_id": "078f62bbafe931674fe05832"
+      },
+      {
+        "name": "Vidhi Patel",
+        "email": "vidhi.p@futentia.com",
+        "passwordHash": "$2b$12$j4fwcdu6yRkPsUtgdg8IWe3BWCrWa62Q4DRzS1jgVpx/z7p5xjqkS",
+        "company": "futentia",
+        "createdAt": "2026-12-07T05:31:34.878Z",
+        "_id": "97e5265b0b45432917128fe1"
       }
     ]
   }

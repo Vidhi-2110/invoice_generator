@@ -1,39 +1,11 @@
 # 🧾 Futentia Invoice & Proforma Management System (InvoSaaS)
 
-## 🔔 Current Status — Recent Changes (December 2026)
+## 🔔 Recent Change (December 2026)
 
-> **As of now, MongoDB is switched off in this project.** The changes below are what is done at present; everything else in this README describes the original design.
-
-### 1. MongoDB commented out, local JSON file used instead
-- **Status:** MongoDB is **not used**. The connection code in `server/src/config/db.js` is commented out, and so is `MONGO_URI` in `server/.env`.
-- **Replacement:** `server/src/config/fileDb.js` is a small local database that imitates the MongoDB calls the app uses (find, insert, update, delete, counters, seeding). Data is saved to **`server/data/db.json`**, which is created on the first start.
-- **Controllers and models:** unchanged, except the `ObjectId` import now comes from `fileDb.js`. The original `require('mongodb')` lines are kept as comments (marked `MongoDB disabled`).
-- **What still works:** login and sign-up, invoices, proformas, clients, HSN/SAC codes, ID numbering and prefixes, emailing invoices and proformas with a PDF, and Company Settings.
-- **Not carried over:** data that was in MongoDB is not in the file. The app starts empty apart from the default login and the HSN/SAC list.
-- **Keep private:** `server/data/` contains client details and password hashes. Do not commit or share it.
-- **To turn MongoDB back on:** follow the steps in the comment at the top of `server/src/config/db.js`, uncomment `MONGO_URI` in `.env`, and switch the `ObjectId` imports back to `require('mongodb')`.
-
-### 2. Default login (set up manually)
-Created automatically on the first start by `server/src/models/seedUser.js` (only if it does not exist):
-
-| | |
-|---|---|
-| **Email** | `admin@futentia.com` |
-| **Password** | `Admin@123` |
-
-- Change it with `SEED_USER_EMAIL` and `SEED_USER_PASSWORD` in `server/.env`. This only applies when the user is first created, so delete `server/data/db.json` to re-create it.
-- Change this password before anyone else uses the app. It is written in this README.
-
-### 3. Login fix: CORS for any local dev port
+### Login fix: CORS for any local dev port
 - **Problem:** if port 5173 is already used by another app, Vite starts the client on 5174, 5175, … and the server blocked those origins, so sign-in failed.
 - **Fix (`server/src/app.js`):** `FRONTEND_URL` is always allowed. When `NODE_ENV` is not `production`, any `http://localhost:<port>` or `http://127.0.0.1:<port>` is allowed too. Other origins stay blocked.
 - Open the app on the port Vite prints in its terminal (for example `http://localhost:5174`).
-
-### 4. Health check
-`GET /api/health` now reports `"database": "local file (connected)"` instead of the `mongodb` field.
-
-### Files touched by these changes
-`server/src/config/db.js`, `server/src/config/fileDb.js` (new), `server/src/models/seedUser.js` (new), `server/src/index.js`, `server/src/app.js`, `server/.env`, and the `ObjectId` import in `authController.js`, `clientController.js`, `invoiceController.js`, `proformaController.js` and `utils/numberPrefix.js`.
 
 ---
 
@@ -43,7 +15,7 @@ Created automatically on the first start by `server/src/models/seedUser.js` (onl
 
 ## 📌 Table of Contents
 
-- [Current Status — Recent Changes](#-current-status--recent-changes-december-2026)
+- [Recent Change](#-recent-change-december-2026)
 - [Overview](#-overview)
 - [Key Features](#-key-features)
 - [Tech Stack](#-tech-stack)
@@ -130,7 +102,7 @@ invoice_generator/
 │   └── README.md
 ├── server/                     # Express 5 + MongoDB Backend
 │   ├── src/
-│   │   ├── config/             # db.js (MongoDB commented out) + fileDb.js (local JSON file database)
+│   │   ├── config/             # MongoDB connection pool (db.js)
 │   │   ├── controllers/        # auth, client, invoice, proforma, sacCode
 │   │   ├── middleware/         # authMiddleware, dbCheck
 │   │   ├── models/             # Schema definitions & normalizers
@@ -169,7 +141,7 @@ To prevent duplicate invoice and proforma IDs across concurrent sessions:
 ## 📡 API Endpoints Reference
 
 ### **Health Check**
-- `GET /api/health` — Check server status & database state (currently the local JSON file).
+- `GET /api/health` — Check server status & MongoDB connection state.
 
 ### **Authentication**
 - `POST /api/auth/register` — Create account.
@@ -208,8 +180,7 @@ To prevent duplicate invoice and proforma IDs across concurrent sessions:
 cd server
 npm install
 cp .env.example .env
-# Edit .env with your JWT_SECRET and Gmail SMTP credentials
-# (MONGO_URI is not needed while MongoDB is switched off — see "Current Status" above)
+# Edit .env with your MONGO_URI, JWT_SECRET, and Gmail SMTP credentials
 npm run dev
 ```
 
@@ -249,7 +220,7 @@ Open [http://localhost:5173](http://localhost:5173).
 4. Environment Variables:
    - `PORT`: `5001` (or assigned by host)
    - `FRONTEND_URL`: URL of your deployed frontend (e.g. `https://your-app.vercel.app`)
-   - `MONGO_URI`: Your production MongoDB Atlas connection string *(only when MongoDB is switched back on; currently not used)*
+   - `MONGO_URI`: Your production MongoDB Atlas connection string
    - `JWT_SECRET`: Random 32+ character secret string
    - `JWT_EXPIRES_IN`: `7d`
    - `SMTP_HOST`: `smtp.gmail.com`
