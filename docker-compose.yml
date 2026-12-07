@@ -1,0 +1,53 @@
+# Invoice Generator — MongoDB + API + web app
+#   docker compose up -d --build
+#   App:  http://localhost:8080
+services:
+  mongo:
+    image: mongo:7
+    container_name: invoice-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db            # data survives container restarts/rebuilds
+    # Uncomment to reach the database from your machine (e.g. MongoDB Compass)
+    # ports:
+    #   - "127.0.0.1:27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  server:
+    build: ./server
+    container_name: invoice-server
+    restart: unless-stopped
+    # JWT secret, SMTP and company/bank details come from server/.env
+    env_file:
+      - ./server/.env
+    # These override server/.env so the API uses the Mongo container
+    environment:
+      NODE_ENV: production
+      PORT: "5001"
+      MONGO_URI: mongodb://mongo:27017/Invoice
+      FRONTEND_URL: ${APP_URL:-http://localhost:8080}
+      BACKEND_URL: ${APP_URL:-http://localhost:8080}
+      TRUST_PROXY: "1"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: ""               # same origin; nginx forwards /api to the server
+    container_name: invoice-client
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo-data:

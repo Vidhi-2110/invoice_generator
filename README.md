@@ -9,6 +9,46 @@
 
 ---
 
+## 🐳 Run with Docker (MongoDB in Docker)
+
+The whole app runs in three containers from `docker-compose.yml`:
+
+| Service | Image | Purpose |
+|---|---|---|
+| `mongo` | `mongo:7` | Database. Data is kept in the `mongo-data` Docker volume. |
+| `server` | built from `server/Dockerfile` | Express API on port 5001 (inside Docker only). |
+| `client` | built from `client/Dockerfile` | nginx serving the React build and forwarding `/api` to `server`. |
+
+**Start:**
+```bash
+docker compose up -d --build
+```
+Open **http://localhost:8080**, then create an account with **Sign up** (the Docker database starts empty).
+
+**How it is wired:**
+- The server reads JWT, SMTP, company and bank settings from `server/.env` at runtime; secrets are not copied into the images.
+- `docker-compose.yml` overrides these for Docker: `MONGO_URI=mongodb://mongo:27017/Invoice`, `FRONTEND_URL`/`BACKEND_URL=http://localhost:8080`, `NODE_ENV=production`, `TRUST_PROXY=1`. The Atlas `MONGO_URI` in `server/.env` is ignored inside Docker.
+- The client is built with an empty `VITE_API_URL`, so the browser calls `/api/...` on the same address and nginx forwards it to the server. No CORS setup is needed.
+- To use another port, set `APP_PORT` and `APP_URL` together, e.g. `APP_PORT=9000 APP_URL=http://localhost:9000 docker compose up -d --build`.
+
+**Useful commands:**
+```bash
+docker compose logs -f server      # API logs
+docker compose down                # stop (data is kept)
+docker compose down -v             # stop AND delete the database volume
+```
+
+**Copy existing data from Atlas into the Docker MongoDB (optional):**
+```bash
+mongodump --uri "<your Atlas MONGO_URI>" --db Invoice --out ./dump
+docker compose cp ./dump mongo:/dump
+docker compose exec mongo mongorestore --db Invoice /dump/Invoice
+```
+
+**To reach the database from your machine** (e.g. MongoDB Compass), uncomment the `ports` lines under `mongo` in `docker-compose.yml` and connect to `mongodb://localhost:27017`.
+
+---
+
 > A full-stack, enterprise-grade invoicing, proforma estimate generation, and business analytics application built with **React 19**, **Vite**, **Express 5**, and **MongoDB**.
 
 ---
@@ -16,6 +56,7 @@
 ## 📌 Table of Contents
 
 - [Recent Change](#-recent-change-december-2026)
+- [Run with Docker](#-run-with-docker-mongodb-in-docker)
 - [Overview](#-overview)
 - [Key Features](#-key-features)
 - [Tech Stack](#-tech-stack)

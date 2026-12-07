@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
-import { FiMenu, FiBell, FiCalendar } from 'react-icons/fi';
+import { FiMenu } from 'react-icons/fi';
 import { UserDropdown } from '../../modules/auth';
+import NavCalendar from './NavCalendar';
 
 const Navbar = ({ toggleSidebar }) => {
   const location = useLocation();
@@ -24,12 +25,6 @@ const Navbar = ({ toggleSidebar }) => {
     return 'InvoSaaS';
   };
 
-  // Get current formatted date
-  const getFormattedDate = () => {
-    const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
-    return new Date().toLocaleDateString('en-US', options);
-  };
-
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between h-20 px-6 bg-white border-b border-slate-200/80 shadow-sm shadow-slate-100/40 print:hidden">
       {/* Left side: Hamburger Toggle (mobile) & Title */}
@@ -48,17 +43,8 @@ const Navbar = ({ toggleSidebar }) => {
 
       {/* Right side: Utilities */}
       <div className="flex items-center gap-4">
-        {/* Date Display */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 text-slate-600 text-xs font-medium border border-slate-100">
-          <FiCalendar size={14} className="text-slate-400" />
-          <span>{getFormattedDate()}</span>
-        </div>
-
-        {/* Notifications Mock */}
-        <button className="relative p-2.5 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 focus:outline-none transition-colors border border-slate-100">
-          <FiBell size={18} />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-indigo-600 ring-2 ring-white"></span>
-        </button>
+        {/* Date — click to open a calendar */}
+        <NavCalendar />
 
         {/* Divider */}
         <span className="h-6 w-px bg-slate-200" aria-hidden="true" />

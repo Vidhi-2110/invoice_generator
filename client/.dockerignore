@@ -1,0 +1,7 @@
+node_modules
+dist
+npm-debug.log*
+*.log
+# .env.production holds a placeholder API URL; the Docker build sets VITE_API_URL itself
+.env
+.env.*

@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log*
+logs
+*.log
+# Secrets are passed at runtime (docker-compose env_file), never baked into the image
+.env
+.env.*
+!.env.example
+data
+nodemon.json

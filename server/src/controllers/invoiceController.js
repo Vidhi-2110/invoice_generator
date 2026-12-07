@@ -168,7 +168,42 @@ const createInvoice = async (req, res) => {
       userId,
     });
     const result = await col.insertOne(doc);
-    res.status(201).json(normalizeDoc({ _id: result.insertedId, ...doc }));
+    const saved = normalizeDoc({ _id: result.insertedId, ...doc });
+
+    // ── Auto-send the invoice email right after creation (same as proformas) ──
+    // Fire-and-forget: the response does not wait for email delivery.
+    if (saved.email) {
+      let company = {};
+      try {
+        if (userId && ObjectId.isValid(userId)) {
+          const { getCollection: getUserCol } = require('../models/User');
+          const userDoc = await getUserCol(dbClient).findOne({ _id: new ObjectId(userId) });
+          if (userDoc) company = buildCompanyFromUser(userDoc);
+        }
+      } catch (lookupErr) {
+        console.warn('[InvoiceController] Could not fetch user for company details:', lookupErr.message);
+      }
+
+      sendInvoiceEmail(saved, company)
+        .then(async () => {
+          await col.updateOne(
+            { _id: result.insertedId },
+            { $set: { emailSentAt: new Date().toISOString(), emailStatus: 'sent' } }
+          );
+          console.log(`✅ [InvoiceController] Auto-email sent for ${saved.invoiceNumber} to ${saved.email}`);
+        })
+        .catch(async (mailErr) => {
+          console.error(`❌ [InvoiceController] Email send failed for ${saved.invoiceNumber}:`, mailErr.message);
+          try {
+            await col.updateOne(
+              { _id: result.insertedId },
+              { $set: { emailStatus: 'failed', emailError: mailErr.message } }
+            );
+          } catch (_) { /* best-effort */ }
+        });
+    }
+
+    res.status(201).json(saved);
   } catch (err) {
     console.error('[InvoiceController] createInvoice:', err.message);
     res.status(500).json({ error: 'Failed to create invoice' });

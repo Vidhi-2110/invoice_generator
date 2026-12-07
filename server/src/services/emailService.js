@@ -475,7 +475,7 @@ async function sendProformaEmail(proforma, company = {}, opts = {}) {
   };
 
   const info = await transporter.sendMail(mailOptions);
-  console.log(`✅ [EmailService] Proforma email sent with PDF attachment → ${proforma.email} | MsgID: ${info.messageId}`);
+  console.log(`✅ [EmailService] ${W.label} email sent with PDF attachment → ${proforma.email} | MsgID: ${info.messageId}`);
   return info;
 }
 

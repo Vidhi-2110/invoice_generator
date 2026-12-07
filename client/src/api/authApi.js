@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+// `??` (not `||`) so an empty VITE_API_URL means "same origin" (Docker/nginx serves /api)
+const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:5001';
 
 const handle = async (res) => {
   const data = await res.json();

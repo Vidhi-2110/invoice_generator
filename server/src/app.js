@@ -11,6 +11,12 @@ const sacCodeRoutes = require('./routes/sacCodeRoutes');
 
 const app = express();
 
+// Behind a reverse proxy (nginx in Docker), trust X-Forwarded-For so the rate
+// limiter sees each visitor's real IP instead of the proxy's.
+if (process.env.TRUST_PROXY) {
+  app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY);
+}
+
 // ─── Security Headers ────────────────────────────────────────────────────────
 app.use(helmet());
 
